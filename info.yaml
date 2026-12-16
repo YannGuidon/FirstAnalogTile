@@ -1,9 +1,9 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
+  title:        "FirstAnalogTile"      # Project title
+  author:       "Yann Guidon"      # Your name
+  discord:      "the_yasep"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "my first bandgap, comparator, OpAmp etc."      # One line description of what your project does
   language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
@@ -12,10 +12,10 @@ project:
                         # Analog projects (analog_pins > 0): 1x2 or 2x2
 
   # How many analog pins does your project use? Set to 0 for a custom GDS without analog pins.
-  analog_pins: 0        # Valid values: 0 to 6
+  analog_pins: 6        # Valid values: 0 to 6
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_yg_AnalogTile"
 
   # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
   source_files:        
@@ -56,12 +56,12 @@ pinout:
 
   # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected.
   # Leave these empty if analog_pins is 0.
-  ua[0]: ""
-  ua[1]: ""
-  ua[2]: ""
-  ua[3]: ""
-  ua[4]: ""
-  ua[5]: ""
+  ua[0]: "VIN"
+  ua[1]: "NR"
+  ua[2]: "DR12"
+  ua[3]: "SENSE12"
+  ua[4]: "DR25"
+  ua[5]: "SENSE25"
 
 # Do not change!
 yaml_version: 6
