@@ -1,7 +1,8 @@
 ## What it is
 
-This project is a first attempt at making an analog project. Make it low frequency, low power, to get started. A Power Manager is a good candidate, as chips need a proper reset, Vcore and Vio. But the pass transistors are external to keep surface and currents low.
+This project is a first attempt at making an analog project. Make it low frequency, low power, to get started. And if possible, useful! A Power Manager is a good candidate, as chips need a proper reset, Vcore and Vio. But the pass transistors are external to keep surface and currents low.
 
+Due to Tiny Tapeout limiting the analog pins to 0-3.3V, it is not possible to regulate a 3.3V supply (no margin, no drive becomes possible). So let's imagine a circuit with 2.5V for the IO (conveniently a 1:1 resistor divider). The ratio could be changed at will for other projects.
 
 ## How it works
 
