@@ -14,7 +14,7 @@ Due to Tiny Tapeout limiting the analog pins to 0-3.3V, it is not possible to re
 
 * A second block regulates the 2.5V rail with anotber OpAmp, comparing the bandgap with the SENSE25 pin to drive the DRV25 pin.
 
-* some analog logic ensures that 1.2V is active before 2.5V gets enabled, reading the digital SHUTDOWN pin and creating the RST_N signal for regular logic.
+* some analog logic ensures that 1.2V is active before 2.5V gets enabled, reading the external digital SHUTDOWN pin (as well as the "dropout" flags from both regulators) and creating the RST_N signal for regular logic.
 
 * Some temporisations ensure that the timings and levels are appropriate
 
@@ -22,6 +22,8 @@ Due to Tiny Tapeout limiting the analog pins to 0-3.3V, it is not possible to re
 
 Follow the schematic ;-)
 
+The schematic : to be done.
+
 ## External hardware
 
-DMMs, a low voltage PSU, some caps and a pair of low-threshold P-FET
+DMMs, a low voltage PSU, some caps and a pair of low-threshold P-FET (like AO3401A or FDN342P)
