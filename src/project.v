@@ -29,14 +29,22 @@ module tt_um_yg_AnalogTile (
    Vio_boost : warn the regulation loop of increasing Vio current draw (TBD)
 
  Output pins :
-   reset_out  : goes to 1 when the power-up sequence is complete and all rails are OK
-   VIN_OK     : UVLO out, Vin >= 2.8V
-   LFO_out    : low frequency oscillator
-   VLFO_out   : LFO divided down to about 10Hz (doubles as watchdog signal ?)
+   reset_out     : goes to 1 when the power-up sequence is complete and all rails are OK
+   VIN_OK        : UVLO flag : Vin >= 2.8V
+   LFO_out       : low frequency oscillator
+   VLFO_out      : LFO divided down to about 10Hz (doubles as watchdog signal ?)
    Vcore_dropout : can't regulate Vore due to low Vin
    Vcore_under   : Vcore below about 90% of 1.2V
    Vio_dropout   : not enoug Vin to provide enough current on Vio
    Vio_under     : Vio below 90% of target voltage (2.5-0.25 = 2.25V)
+
+ Analog pins :
+   ua[0]: "VIN"      : supply, 2.6-3.3V
+   ua[1]: "NR"       : bandgap's buffered output, capacitor for filtering & delay
+   ua[2]: "DR12"     : low-going drive pin for external transistor to supply 1.2V
+   ua[3]: "SENSE12"  : feedback pin, to be regulated at 1.2V
+   ua[4]: "DR25"     : low-going drive pin for external transistor to supply 2.5V
+   ua[5]: "SENSE25"  : feedback pin, to be regulated at 2.5V
  */
 
 endmodule
