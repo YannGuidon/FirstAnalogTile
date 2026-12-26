@@ -1,44 +1,37 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
 
-# Tiny Tapeout Custom GDS / Analog Project Template
+# First Analog Tile: Integrated Power Manager
 
-- [Read the documentation for project](docs/info.md)
+- [Read the documentation for this project](docs/info.md)
 
-## What is Tiny Tapeout?
+- Submission to [ttihp27a](https://app.tinytapeout.com/projects/7971) in March 2027 using the CMOS5L technology.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital designs manufactured on a real chip.
+- Derived from the "[Tiny Tapeout Custom GDS / Analog Project Template](https://github.com/TinyTapeout/ttihp-analog-template/)"
 
-To learn more and get started, visit https://tinytapeout.com.
+- visit [https://tinytapeout.com](Tiny Tapeout's website) and join the Discord server !
 
-## Custom GDS and analog projects
+## Authors
 
-This template is for projects where you draw the layout yourself (e.g. in Magic or KLayout) and submit the GDS and LEF files, with or without analog pins.
+- Created and led by [Yann Guidon](https://hackaday.io/whygee)
 
-The template targets the IHP SG13CMOS5L PDK by default. To target IHP SG13G2 instead, change `pdk` in [.github/workflows/gds.yaml](.github/workflows/gds.yaml) to `ihp-sg13g2`.
+- Co-designed with [Basile Kpedzroku](https://www.linkedin.com/in/basile-kouami-kpedzroku-5736a03a6/)
 
-If your design uses analog pins, set `analog_pins` in [info.yaml](info.yaml) and uncomment the `ua` port in [src/project.v](src/project.v). Otherwise, keep `analog_pins: 0` and leave the `ua` port commented out.
+## The project's goals
 
-Keep the power ports (`VGND`, `VDPWR` and, if you use it, `VAPWR`) inside the `` `ifdef USE_POWER_PINS `` block: the IHP shuttle integrates the Verilog stub without power ports, while your GDS and LEF still need the power pins.
+- Introduce Basile to Tiny Tapeout and its [analog projects](https://tinytapeout.com/specs/analog/)
 
-For specifications and instructions, see the [analog specs page](https://tinytapeout.com/specs/analog/).
+- After playing a lot with digital circuits, I should actually design analog IC circuits for a real application (I guess I'll never complete Analog Academy, after all)
 
-## Enable GitHub actions to build the results page
+- Design and provide a useful block that solves many issues with using chips designed with the IHP SG13CMOS5L : internal RESET generation, regulating the power rails... and saving hours of PCB design and external part selection.
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+## Tools
 
-## Resources
+- With some prompts in Anthropic's [Claude](https://claude.ai/) to clarify blind spots
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
+- Interactive, browser-based simulations courtesy of Paul Falstad's [CircuitJS](https://www.falstad.com/circuit/circuitjs.html)
+
+- Fine design with Klayout, SPICE
 
 ## What next?
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+We'll see how much of the ambitious goals will be achieved within 80 days ! And hopefully, the circuit would be integrated in future MPW designs taped out by IHP.
