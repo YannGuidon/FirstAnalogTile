@@ -22,4 +22,21 @@ module tt_um_yg_AnalogTile (
     input  wire       rst_n     // reset_n - low to reset
 );
 
+ /*
+ Input pins :
+   sleep : keep the 1.2V rail active but cuts down power from the other regulator, the LFO, ...
+   reset_in : flush and/or restart the whole PM FSM
+   Vio_boost : warn the regulation loop of increasing Vio current draw (TBD)
+
+ Output pins :
+   reset_out  : goes to 1 when the power-up sequence is complete and all rails are OK
+   VIN_OK     : UVLO out, Vin >= 2.8V
+   LFO_out    : low frequency oscillator
+   VLFO_out   : LFO divided down to about 10Hz (doubles as watchdog signal ?)
+   Vcore_dropout : can't regulate Vore due to low Vin
+   Vcore_under   : Vcore below about 90% of 1.2V
+   Vio_dropout   : not enoug Vin to provide enough current on Vio
+   Vio_under     : Vio below 90% of target voltage (2.5-0.25 = 2.25V)
+ */
+
 endmodule
