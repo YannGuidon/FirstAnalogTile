@@ -22,7 +22,7 @@ There are 3 groups of 2 pins (one in, one out) that provide excellent overall ob
 
 ## Internals
 
-* _"Some electroniqc logic"_ (a mix of analog comparators and digital gates) ensures that the 1.23V rail is fully active before the 2.5V rail gets enabled after some delay. It reads the external digital SLEEP and reset_in pins (as well as the "dropout" flags from both regulators) and creates the reset_out output signal for regular logic.
+* _"Some electronic logic"_ (a mix of analog comparators and digital gates) ensures that the 1.23V rail is fully active before the 2.5V rail gets enabled after some delay. It reads the external digital SLEEP and reset_in pins (as well as the "dropout" flags from both regulators) and creates the reset_out output signal for regular logic.
 
 * Some temporisations ensure that the timings and levels are appropriate, based on the integrated LFO divided down to about 10Hz by a cascade of divide-by-two cells.
 
